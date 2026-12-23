@@ -56,9 +56,10 @@ int calculate(const char *text, double *answer) {
         end++;
     }
 
+    char *second_start = end;
     errno = 0;
-    second = strtod(end, &end);
-    if (errno == ERANGE) {
+    second = strtod(second_start, &end);
+    if (end == second_start || errno == ERANGE) {
         return 0;
     }
 

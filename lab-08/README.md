@@ -9,7 +9,7 @@
 Установка библиотек на macOS:
 
 \`\`\`bash
-brew install protobuf protobuf-c
+brew install protobuf protobuf-c pkg-config
 \`\`\`
 
 Генерация C-кода:
@@ -21,7 +21,7 @@ protoc-c --c_out=. message.proto
 Сборка и запуск сравнения:
 
 \`\`\`bash
-clang -Wall -Wextra proto_benchmark.c message.pb-c.c -lprotobuf-c -o proto_benchmark
+clang -Wall -Wextra proto_benchmark.c message.pb-c.c $(pkg-config --cflags --libs libprotobuf-c) -o proto_benchmark
 ./proto_benchmark
 \`\`\`
 

@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package chat;
+
+// Сообщение, которое передаётся между клиентами.
+message ChatMessage {
+    uint64 id = 1;
+    string username = 2;
+    string text = 3;
+    uint64 timestamp = 4;
+}

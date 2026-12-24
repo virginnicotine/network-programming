@@ -78,13 +78,13 @@ void make_request(const char *method, const char *path, const char *body) {
     response[total] = '\0';
     close(client);
 
+    char *body_start = strstr(response, "\r\n\r\n");
     char *line_end = strstr(response, "\r\n");
-    if (line_end != NULL) *line_end = '\0';
 
     printf("%s %s\n", method, path);
+    if (line_end != NULL) *line_end = '\0';
     printf("%s\n", response[0] == '\0' ? "Ответ не получен" : response);
 
-    char *body_start = strstr(response, "\r\n\r\n");
     if (body_start != NULL) {
         printf("%s\n", body_start + 4);
     }
